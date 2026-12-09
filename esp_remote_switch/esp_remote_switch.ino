@@ -245,7 +245,12 @@ void loop() {
       digitalWrite(LED_PIN, HIGH);
       delay (1000);
       
-      Serial.println("lesen");
+      Serial.println("read possible switch changes");
+      // in theory we would set a timer ...... see first line
+      // because sending by WLan takes some time
+      setGlobals();
+      digitalWrite(LED_PIN, LOW);
+      delay(7000);
 
       // switch the relais
       // default is on, only off when the sprecial string is set
@@ -279,11 +284,6 @@ void loop() {
       }
 
   
-      // in theory we would set a timer ...... see first line
-      // because sending by WLan takes some time
-      setGlobals();
-      digitalWrite(LED_PIN, LOW);
-      delay(7000);
       printf("waiting loop: %d\n", loops);
       delay(45000);
     } // while
